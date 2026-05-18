@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời Chúc Dễ Thương 💖</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Arial',sans-serif; }
+    body { overflow:hidden; }
+
+    audio#bgmusic { display:none; }
+
+    #music-btn {
+      position:fixed; bottom:18px; right:18px; z-index:999;
+      background:rgba(255,255,255,0.25); backdrop-filter:blur(8px);
+      border:2px solid rgba(255,255,255,0.5); border-radius:50%;
+      width:48px; height:48px; font-size:22px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 15px rgba(0,0,0,0.2); transition:transform 0.2s;
+    }
+    #music-btn:hover { transform:scale(1.1); }
+
+    #page-gift {
+      position:fixed; inset:0;
+      background:linear-gradient(135deg,#ffb6c1 0%,#ff85a1 40%,#ffccd5 70%,#ff69b4 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      z-index:100; transition:opacity 0.8s ease, transform 0.8s ease;
+    }
+    #page-gift.hide { opacity:0; transform:scale(0.9) translateY(-30px); pointer-events:none; }
+
+    .gift-box { position:relative; width:160px; height:160px; cursor:pointer; animation:bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+    .gift-box .box-lid {
+      position:absolute; top:0; left:0; width:100%; height:40px;
+      background:#ff3366; border-radius:8px 8px 0 0; z-index:2;
+      box-shadow:0 4px 6px rgba(0,0,0,0.15); transition:transform 0.5s;
+    }
+    .gift-box:hover .box-lid { transform:translateY(-20px) rotate(-8deg); }
+    .gift-box .box-body {
+      position:absolute; top:35px; left:5%; width:90%; height:115px;
+      background:#e60039; border-radius:0 0 12px 12px; z-index:1;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+    .gift-box .ribbon-v {
+      position:absolute; top:0; left:50%; transform:translateX(-50%);
+      width:28px; height:100%; background:#ffeb3b; z-index:3;
+    }
+    .gift-box .ribbon-h {
+      position:absolute; top:55px; left:0; width:100%; height:28px;
+      background:#ffeb3b; z-index:3;
+    }
+    .gift-box .bow {
+      position:absolute; top:-22px; left:50%; transform:translateX(-50%);
+      width:60px; height:30px; background:#ffeb3b; border-radius:50% 50% 0 0; z-index:4;
+    }
+    .gift-box .bow::after {
+      content:''; position:absolute; top:5px; left:50%; transform:translateX(-50%);
+      width:20px; height:20px; background:#fdd835; border-radius:50%;
+    }
+
+    .gift-hint { margin-top:25px; color:#fff; font-size:20px; font-weight:bold; text-shadow:0 2px 6px rgba(0,0,0,0.3); animation:pulse 1.5s infinite; text-align:center; padding:0 15px; }
+    @keyframes pulse { 0%,100%{opacity:0.7;} 50%{opacity:1;} }
+
+    #page-main { position:fixed; inset:0; visibility:hidden; opacity:0; transition:opacity 1s ease; }
+    #page-main.show { visibility:visible; opacity:1; }
+
+    canvas#bgCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+
+    .card-container {
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      z-index:2; padding:20px; pointer-events:none;
+    }
+    .card {
+      background:rgba(255,255,255,0.85); backdrop-filter:blur(12px);
+      border:3px solid rgba(255,255,255,0.6); border-radius:24px;
+      padding:35px 25px; width:100%; max-width:440px; text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,0.35); pointer-events:auto;
+      transform:scale(0.8); opacity:0; transition:all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #page-main.show .card { transform:scale(1); opacity:1; }
+
+    .img-frame {
+      width:140px; height:140px; margin:0 auto 20px; border-radius:50%;
+      border:4px solid #fff; box-shadow:0 6px 16px rgba(0,0,0,0.2);
+      overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;
+    }
+    .img-frame img { width:100%; height:100%; object-fit:cover; }
+
+    .wish-title { font-size:24px; color:#1a3d0a; margin-bottom:15px; font-weight:bold; text-shadow:0 1px 2px rgba(0,0,0,0.1); }
+    
+    /* ĐOẠN CHỮ ĐÃ ĐƯỢC THAY ĐỔI Ở ĐÂY */
+    .wish-text { font-size:18px; color:#2d6e18; line-height:1.6; font-weight:500; min-height:80px; margin-bottom:20px; }
+
+    .btn-next {
+      background:linear-gradient(135deg,#34a853,#1b4d0f); color:#fff;
+      border:none; padding:12px 28px; font-size:16px; font-weight:bold;
+      border-radius:50px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-next:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.3); }
+    .btn-next:active { transform:translateY(1px); }
+
+    .pop-icon {
+      position:absolute; font-size:32px; pointer-events:none; z-index:10;
+      animation:popAndFade 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    @keyframes popAndFade {
+      0% { transform:translate(-50 CONVERT,-50 CONVERT) scale(0.3) translateY(0); opacity:1; }
+      100% { transform:translate(-50 CONVERT,-50 CONVERT) scale(1.2) translateY(-120px); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgmusic" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="music-btn" title="Bật/Tắt nhạc">🎵</button>
+
+  <div id="page-gift">
+    <div class="gift-box" onclick="openGift()">
+      <div class="bow"></div>
+      <div class="box-lid"></div>
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+      <div class="box-body"></div>
+    </div>
+    <div class="gift-hint">Nhấp vào hộp quà để mở điều bất ngờ nhé! ✨</div>
+  </div>
+
+  <div id="page-main">
+    <canvas id="bgCanvas"></canvas>
+    <div class="card-container">
+      <div class="card" onclick="spawnIcon(event)">
+        <div class="img-frame">
+          <img src="image_d01dde.jpg" alt="Thư" />
+        </div>
+        <div class="wish-title">Gửi tới Thư ✨</div>
+        
+        <div class="wish-text" id="wishText">dù kết quả ra sao thì mong cậu vẫn là Thư với tính cách hoạt bát vui đùa như bây giờ</div>
+        
+        <button class="btn-next" onclick="changeWish(event)">Xem tiếp ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const music=document.getElementById('bgmusic');
+    const mBtn=document.getElementById('music-btn');
+    let isPlaying=false;
+
+    function toggleMusic(){
+      if(isPlaying){ music.pause(); mBtn.textContent='🔇'; }
+      else { music.play().catch(()=>{}); mBtn.textContent='🎵'; }
+      isPlaying=!isPlaying;
+    }
+    mBtn.addEventListener('click', toggleMusic);
+
+    function openGift(){
+      if(!isPlaying) { toggleMusic(); }
+      document.getElementById('page-gift').classList.add('hide');
+      const pm=document.getElementById('page-main');
+      pm.classList.add('show');
+      resizeCanvas();
+    }
+
+    const canvas=document.getElementById('bgCanvas');
+    const ctx=canvas.getContext('2d');
+    let clovers=[];
+
+    function resizeCanvas(){
+      canvas.width=window.innerWidth;
+      canvas.height=window.innerHeight;
+    }
+    window.addEventListener('resize', ()=>{ resizeCanvas(); initClovers(); });
+
+    function drawClover(x,y,size,angle,alpha){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(angle);
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle='#52b788';
+      for(let i=0;i<4;i++){
+        ctx.rotate(Math.PI/2);
+        ctx.beginPath();
+        ctx.arc(0,-size/2,size/2,0,Math.PI*2);
+        ctx.fill();
+      }
+      ctx.strokeStyle='#2d6e18'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(size/4,size,size/2,size*1.2); ctx.stroke();
+      ctx.restore();
+    }
+
+    function initClovers(){
+      clovers=[];
+      const count=Math.min(45, Math.floor((canvas.width*canvas.height)/25000));
+      for(let i=0;i<count;i++){
+        clovers.push({
+          x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+          size:Math.random()*22+10,angle:Math.random()*Math.PI*2,
+          alpha:Math.random()*0.55+0.35,speed:(Math.random()-0.5)*0.003});
+      }
+    }
+    initClovers();
+
+    function drawAll(ts) {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const grad=ctx.createLinearGradient(0,0,0,canvas.height);
+      grad.addColorStop(0,'#1b4d0f'); grad.addColorStop(0.5,'#2d6e18'); grad.addColorStop(1,'#1a3d0a');
+      ctx.fillStyle=grad; ctx.fillRect(0,0,canvas.width,canvas.height);
+      const t=(ts%5000)/5000;
+      const pulse=Math.max(0,Math.sin((t-0.5)*Math.PI*10));
+      if(pulse>0){ ctx.save(); ctx.globalAlpha=pulse*0.18; ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.restore(); }\n      clovers.forEach(c=>drawClover(c.x,c.y,c.size,c.angle,c.alpha));
+    }
+    function animate(ts){ clovers.forEach(c=>{c.angle+=c.speed;}); drawAll(ts); requestAnimationFrame(animate); }
+    requestAnimationFrame(animate);
+
+    const icons=['🎂','🍰','🪆','🎂','🎈','🎉','🥳','💖','🍀','✨'];
+    function spawnIcon(e){
+      if(e.target.tagName.toLowerCase()==='button') return;
+      const icon=document.createElement('div');
+      icon.className='pop-icon';
+      icon.textContent=icons[Math.floor(Math.random()*icons.length)];
+      icon.style.left=e.clientX+'px';
+      icon.style.top=e.clientY+'px';
+      document.body.appendChild(icon);
+      setTimeout(()=>icon.remove(),1200);
+    }
+
+    /* Mảng chứa danh sách các lời chúc sẽ lặp qua khi bấm nút "Xem tiếp" */
+    const wishes=[
+      "dù kết quả ra sao thì mong cậu vẫn là Thư với tính cách hoạt bát vui đùa như bây giờ",
+      "Tuổi mới dồi dào sức khỏe, luôn nở nụ cười trên môi nha!",
+      "Mong rằng mọi kế hoạch và dự định của cậu đều thành công rực rỡ.",
+      "Cảm ơn cậu vì đã luôn là một người bạn tuyệt vời!"
+    ];
+    let wishIdx=0;
+    function changeWish(e){
+      e.stopPropagation();
+      wishIdx=(wishIdx+1)%wishes.length;
+      const wText=document.getElementById('wishText');
+      wText.style.opacity=0;
+      setTimeout(()=>{
+        wText.textContent=wishes[wishIdx];
+        wText.style.opacity=1;
+      },250);
+    }
+  </script>
+</body>
+</html>
